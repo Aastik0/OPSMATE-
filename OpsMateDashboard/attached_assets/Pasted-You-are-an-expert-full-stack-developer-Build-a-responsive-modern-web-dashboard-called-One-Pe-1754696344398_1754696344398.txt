@@ -1,0 +1,48 @@
+You are an expert full-stack developer.  
+Build a responsive, modern web dashboard called **"One-Person Company AI Manager"** using **React (frontend)** and **Node.js + Express (backend)** with TailwindCSS for styling.  
+
+The dashboard must have these features:  
+
+1. **Email Generator Section**  
+   - A text area where the user writes a short prompt.  
+   - When submitted, send the text to an n8n workflow webhook URL (configurable in a `.env` file).  
+   - The webhook will return an AI-generated email, which should be displayed in the UI with copy & download options.
+
+2. **Meeting Notes → Task Scheduler**  
+   - File upload (audio file from Zoom meeting transcription text).  
+   - Send uploaded file to an n8n workflow webhook URL (configurable) that processes the transcription and schedules tasks.  
+   - The scheduled tasks should be stored in a backend database (SQLite for demo, easy to swap later) and shown in a **Task List** section with due dates and statuses.  
+
+3. **To-Do List & Reminder Alerts**  
+   - A CRUD interface to create, edit, mark complete, and delete tasks.  
+   - Reminder alerts (frontend notifications) for tasks due soon.  
+   - These tasks should also be accessible via a voice assistant (see feature #6).  
+   - Backend stores all tasks and reminders in SQLite.
+
+4. **Data Visualization from CSV/Excel**  
+   - Upload CSV or Excel files.  
+   - Send to an n8n workflow webhook (configurable) that processes data and returns chart-ready JSON.  
+   - Render interactive graphs in the UI using Chart.js or Recharts.
+
+5. **Weekly Strategy Digest & Business News**  
+   - Call an API (URL from `.env`) to fetch the latest weekly strategy digest and business news.  
+   - Display them in a clean, card-style UI with dates, headlines, and expandable details.
+
+6. **Voice Assistant Chatbot**  
+   - Floating voice chat widget in the dashboard.  
+   - Can answer:
+     a) Basic business-related general questions (use OpenAI API or another LLM API, key in `.env`).  
+     b) Questions about the user's tasks & reminders (query backend SQLite database).  
+   - The chatbot should have both text and speech output (Web Speech API in frontend).
+
+**General Requirements:**  
+- Frontend: React + TailwindCSS, mobile-friendly.  
+- Backend: Node.js + Express, SQLite for storage.  
+- Configurable `.env` file for all webhook URLs & API keys.  
+- Use axios for API/webhook calls.  
+- Include comments for where to place n8n workflow URLs and business news API URL.  
+- Show loading indicators for async actions.  
+- Keep code modular and production-ready.  
+- Provide installation instructions in README.
+
+Deliver full working code with all dependencies in `package.json` and instructions to run locally
